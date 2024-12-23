@@ -6,7 +6,7 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 15:30:02 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/17 18:08:12 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/23 10:24:14 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,19 @@
 # include <limits.h>
 # include <unistd.h>
 
-void	push_swap(int *stacka, int *stackb);
-int	ft_isint(char *str);
-int	ft_test_args(int len, char **a);
-int	*ft_fill_stack(size_t len, char **a, int *stack);
+typedef struct t_list
+{
+	int	data;
+	struct t_list	*next;
+	struct t_list	*prev;
+} t_list;
+
+char	**ft_split(char const *s, char c);
+int	ft_test_several_args(int ac, char **av);
+long	ft_atol(const char *nptr);
+t_list	*ft_fill_stack(size_t ac, char **av);
+void	ft_free_node(t_list *head);
+void	ft_print_node(t_list *head);
+void	push_swap(t_list *stack_a, t_list *stack_b);
 
 #endif

@@ -1,74 +1,151 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap_utils.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/16 18:01:42 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/17 17:42:55 by hadubois         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
-int	ft_isint(char *str)
+t_list	*ft_create_node(int data, t_list *next, t_list *prev)
 {
-	int	i;
+	t_list	*new_node;
 
-	if (!str)
-		return (0);
-	i = 0;
-	while (str[i])
-	{
-		if (!(str[i] > '0' && str[i] < '9'))
-			return (0);
-		++i;
-	}
-	if (atoi(str) > INT_MAX || atoi(str) < INT_MIN)
-		return (0);
-	return (1);
+	new_node = malloc(sizeof(t_list));
+		if (!new_node)
+			return (NULL);
+	new_node->data = data;
+	new_node->next = next;
+	new_node->prev = prev;
+	return (new_node);
 }
 
-int	ft_test_args(int len, char **a)
-{
-	size_t	i;
+//void	ft_print_node(t_list *head)
+//{
+//	t_list	*current;
+//
+//	current = head;
+//	if (!head)
+//	{
+//		fprintf(stderr, "Error (nothing to print)\n");
+//		return ;
+//	}
+//	while (head)
+//	{
+//		printf("%d -> ", head->data);
+//		head = head->next;
+//	}
+//	printf("NULL \n");
+//
+//	while (current->next != NULL)
+//		current = current->next;
+//	printf("NULL");
+//	while (current)
+//	{
+//		printf(" <- %d", current->data);
+//		current = current->prev;
+//	}
+//	printf("\n");
+//}
 
-	if (!a)
-		return (0);
-	if (len <= 1)
+void	ft_print_node(t_list *head)
+{
+	t_list	*first;
+
+	first = head;
+	while (head)
 	{
-		fprintf(stderr, "\033[31mError\033[0m (too few arguments)\n");
-		return (0);
+		printf("%d -> ", head->data);
+		head = head->next;
+
+		if (head == first)
+			break ;
 	}
-	if (!a)
-		return (0);
-	i = 0;
-	while (a[++i])
+	printf("NULL \n");
+}
+
+t_list	*ft_del_node(int value, t_list *head)
+{
+	t_list	*current;
+	t_list	*prev;
+
+	current = head;
+	prev = NULL;
+	while (current != NULL)
 	{
-		if(!ft_isint(a[i]))
+		if (current->data == value)
 		{
-			(write(2, "Error\n", 6));
-			return (0);
+			if (prev == NULL)
+				head = current->next;
+			else
+				prev->next = current->next;
+			free(current);
+			return (head);
 		}
+		prev = current;
+		current = current->next;
 	}
-	printf("ARGS \033[32mO.K\n\033[0m");
-	return (1);
+	return (head);
 }
 
-int	*ft_fill_stack(size_t len, char **a, int *stack)
+t_list	*ft_add_at_end(t_list *head, int value)
+{
+	t_list	*new_node;
+	t_list	*current;
+	t_list	*first;
+
+	new_node = malloc(sizeof(t_list));
+	if (!new_node)
+		return (head);
+
+	new_node->data = value;
+	new_node->next = NULL;
+	new_node->prev = NULL; 
+
+	if (!head)
+		return (new_node);
+
+	current = head;
+	first = head;
+	while (current->next != NULL)
+	{
+		current = current->next;
+		if (current->next == first)
+			break;
+	}
+
+	current->next = new_node;
+	new_node->prev = current;
+	head->prev = new_node;
+	new_node->next = head;
+	return (head);
+}
+
+void	ft_free_node(t_list *head)
+{
+	t_list	*temp;
+	t_list	*first;
+
+	first = head;
+	while (head)
+	{
+		temp = head;
+		if (head->next != first)
+		{
+			head = head->next;
+			free(temp);
+		}
+		else
+			break ;
+	}
+	free(head);
+}
+
+t_list	*ft_fill_stack(size_t ac, char **av)
 {
 	size_t	i;
-	int		nb;
+	t_list	*head;
 
-	nb = len + 1;
 	i = 0;
-	printf("\n");
-	while (i < len)
-	{
-		nb = atoi(a[len - i]);
-		stack[len - i - 1] = nb;
-		++i;
-	}
-	return (stack);
+	if (ac == 2)
+		i = -1;
+	head = ft_create_node(atoi(av[++i]), NULL, NULL);
+	if (!head)
+		return (NULL);
+	while (av[++i])
+	ft_add_at_end(head, atoi(av[i]));
+	return (head);
 }

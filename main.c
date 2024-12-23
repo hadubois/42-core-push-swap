@@ -1,33 +1,29 @@
 #include "push_swap.h"
 
-void	ft_print_stack(int	*stack, size_t len)
-{
-	size_t	i;
-
-	i = 0;
-	while (i < len)
-	{
-		printf("[%d]", stack[i]);
-			++i;
-	}
-	printf("\n");
-}
-
 int	main(int ac, char **av)
 {
-	int		stacka[ac - 1];
-	int		stackb[ac - 1];
-	size_t	len;
+	t_list	*stack_a;
+	t_list	*stack_b;
+	char	**split_av;
 
-	if (!ft_test_args(ac, av))
+	if (ac <= 1 || !ft_test_several_args(ac, av))
+		return (write(2, "Error\n", 6), fprintf(stderr, ("(args K.O)\n")), EXIT_FAILURE);
+	if (ac == 2)
 	{
-		write (2, "Error\n", 6);
-		return (EXIT_FAILURE);
+		split_av = ft_split(av[1], ' ');
+		stack_a = ft_fill_stack(ac, split_av);
 	}
-	len = ac - 1;
-	ft_fill_stack(len, av, stacka);
-	ft_print_stack(stacka, len);
-	push_swap(stacka, stackb);
-	ft_print_stack(stacka, len);
+	else
+		stack_a = ft_fill_stack(ac, av);
+	if (!stack_a)
+		return (fprintf(stderr, "fail to create stack_a\n"), EXIT_FAILURE);
+//	push_swap(skacka);
+	for (int j = 0; split_av[j]; ++j)
+		free(split_av[j]);
+	free(split_av);
+	ft_print_node(stack_a);
+	stack_b = NULL;
+	push_swap(stack_a, stack_b);
+	ft_free_node(stack_a);
 	return (EXIT_SUCCESS);
 }
