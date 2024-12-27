@@ -6,7 +6,7 @@
 #    By: hadubois <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/16 15:31:36 by hadubois          #+#    #+#              #
-#    Updated: 2024/12/21 15:42:04 by hadubois         ###   ########.fr        #
+#    Updated: 2024/12/26 12:09:13 by hadubois         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,16 +23,19 @@ RESET   = \033[0m
 GREEN   = \033[32m
 RED     = \033[31m
 
-SRC_FILES = push_swap.c args_tester.c ft_split.c push_swap_utils.c main.c
+SRC_FILES = main.c push_swap.c args_tester.c ft_split.c chain_list_utils.c\
+			moves_a.c moves_b.c duo_moves.c
 OBJ_FILES = $(SRC_FILES:.c=.o)
 
 all : $(NAME)
 
-$(NAME) : $(OBJ_FILES) 
+$(NAME) : $(OBJ_FILES)
 	@$(CC) $(CFLAGS) -o $@ $^
 	@echo "push_swap $(GREEN)READY\n$(RESET)"
 	@echo "######### executing push_swap #########"
-	@time ./$(NAME) $(ARGS)
+	@./$(NAME) $(ARGS)
+	@echo ""
+	@make fclean
 
 %.o : %.c
 	@$(CC) $(CFLAGS) -o $@ -c $^

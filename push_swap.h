@@ -6,7 +6,7 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 15:30:02 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/23 10:24:14 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/26 11:43:14 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,17 +20,21 @@
 
 typedef struct t_list
 {
-	int	data;
+	int				data;
 	struct t_list	*next;
 	struct t_list	*prev;
-} t_list;
+}	t_list;
 
 char	**ft_split(char const *s, char c);
-int	ft_test_several_args(int ac, char **av);
+int		ft_test_several_args(int ac, char **av);
 long	ft_atol(const char *nptr);
 t_list	*ft_fill_stack(size_t ac, char **av);
 void	ft_free_node(t_list *head);
 void	ft_print_node(t_list *head);
-void	push_swap(t_list *stack_a, t_list *stack_b);
+void	push_swap(t_list **a, t_list **b);
+void	pb(t_list **a, t_list **b);
+void	sa(t_list **a);
+void	ra(t_list **a);
+void	rra(t_list **a);
 
 #endif

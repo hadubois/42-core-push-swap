@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/24 11:58:32 by hadubois          #+#    #+#             */
+/*   Updated: 2024/12/24 11:59:42 by hadubois         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static size_t	ft_count_words(const char *s, char c)
@@ -84,30 +96,4 @@ char	**ft_split(char const *s, char c)
 		i++;
 	}
 	return (final_tab);
-}
-
-long	ft_atol(const char *nptr)
-{
-	long	i;
-	long	s;
-	long	res;
-
-	i = 0;
-	s = 1;
-	res = 0;
-	while (nptr[i] == ' ' || nptr[i] == '\f' || nptr[i] == '\n'
-		|| nptr[i] == '\r' || nptr[i] == '\t' || nptr[i] == '\v')
-		i++;
-	if (nptr[i] == '-' || nptr[i] == '+')
-	{
-		if (nptr[i] == '-')
-			s *= -1;
-		i++;
-	}
-	while (nptr[i] >= '0' && nptr[i] <= '9')
-	{
-		res = res * 10 + (nptr[i] - 48);
-		i++;
-	}
-	return (res * s);
 }

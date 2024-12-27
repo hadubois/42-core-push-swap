@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:01:42 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/21 10:49:41 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/24 11:56:27 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ static int	ft_isint(char *str)
 	i = 0;
 	if (str[0] == '+' || str[0] == '-')
 		++i;
-
 	while (str[i])
 	{
 		if (!(str[i] >= '0' && str[i] <= '9'))
@@ -69,39 +68,38 @@ static int	ft_test_unique_arg(char **av)
 	i = 0;
 	while (av[i])
 	{
-		if(!ft_isint(av[i]) || ft_locate_str(av, i))
+		if (!ft_isint(av[i]) || ft_locate_str(av, i))
 			return (0);
 		++i;
 	}
-	printf("ARGS \033[32mO.K\n\033[0m");
 	return (1);
 }
 
 int	ft_test_several_args(int ac, char **av)
 {
 	size_t	i;
+	size_t	j;
 	int		test_unique;
 	char	**split_av;
 
-	if (ac <= 1)
-		return (0);
-	if (!av)
-		return (0);
 	if (ac == 2)
 	{
 		split_av = ft_split(av[1], ' ');
 		test_unique = ft_test_unique_arg(split_av);
-		for (int j = 0; split_av[j]; ++j)
+		j = 0;
+		while (split_av[j])
+		{
 			free(split_av[j]);
+			j++;
+		}
 		free(split_av);
 		return (test_unique);
 	}
 	i = 0;
 	while (av[++i])
 	{
-		if(!ft_isint(av[i]) || ft_locate_str(av, i))
+		if (!ft_isint(av[i]) || ft_locate_str(av, i))
 			return (0);
 	}
-	printf("ARGS \033[32mO.K\n\033[0m");
 	return (1);
 }
