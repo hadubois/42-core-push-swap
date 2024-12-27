@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 11:06:16 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/26 12:07:19 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/27 11:13:51 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,4 +66,5 @@ void	pb(t_list **a, t_list **b)
 		(*b)->prev->next = temp;
 		(*b)->prev = temp;
 	}
+	printf
 }

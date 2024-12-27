@@ -6,7 +6,7 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 15:30:02 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/26 11:43:14 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/27 10:54:22 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,15 @@ t_list	*ft_fill_stack(size_t ac, char **av);
 void	ft_free_node(t_list *head);
 void	ft_print_node(t_list *head);
 void	push_swap(t_list **a, t_list **b);
-void	pb(t_list **a, t_list **b);
 void	sa(t_list **a);
 void	ra(t_list **a);
 void	rra(t_list **a);
-
+void	pb(t_list **a, t_list **b);
+void	sb(t_list **b);
+void	rb(t_list **b);
+void	rrb(t_list **b);
+void	pa(t_list **a, t_list **b);
+void	ss(t_list **a, t_list **b);
+void	rr(t_list **a, t_list **b);
+void	rrr(t_list **a, t_list **b);
 #endif

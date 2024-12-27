@@ -6,7 +6,7 @@
 #    By: hadubois <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/16 15:31:36 by hadubois          #+#    #+#              #
-#    Updated: 2024/12/26 12:09:13 by hadubois         ###   ########.fr        #
+#    Updated: 2024/12/27 10:57:57 by hadubois         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
 VALGRIND = valgrind --leak-check=full
-ARGS = "3 2 1"
+ARGS = "1 2 3 4"
 
 # Définition des couleurs ANSI
 RESET   = \033[0m
