@@ -6,7 +6,7 @@
 #    By: hadubois <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/16 15:31:36 by hadubois          #+#    #+#              #
-#    Updated: 2024/12/30 11:57:25 by hadubois         ###   ########.fr        #
+#    Updated: 2024/12/30 12:32:10 by hadubois         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,9 +40,10 @@ $(NAME) : $(OBJ_FILES)
 	@echo "push_swap $(GREEN)READY\n$(RESET)"
 	@echo "######### executing push_swap #########"
 	@./$(NAME) $(ARGS)
+	@ mv $(OBJ_FILES) ./obj
 
-%.o : %.c
-	@$(CC) $(CFLAGS) -o $@ -c $^
+%.o: %.c | $(OBJ_DIR)
+	@$(CC) $(CFLAGS) -o $@ -c $<
 
 v : all
 	@$(VALGRIND) ./$(NAME) $(ARGS)
