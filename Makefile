@@ -6,7 +6,7 @@
 #    By: hadubois <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/16 15:31:36 by hadubois          #+#    #+#              #
-#    Updated: 2024/12/30 12:32:10 by hadubois         ###   ########.fr        #
+#    Updated: 2024/12/30 15:07:00 by hadubois         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,12 +21,11 @@ INCLUDE = ./include/
 SRC_DIR = ./src/
 OBJ_DIR = ./obj/
 
-SRC_FILES = $(SRC_DIR)main.c \
-			$(SRC_DIR)utils/args_tester.c $(SRC_DIR)utils/ft_split.c \
-			$(SRC_DIR)utils/chain_list_utils.c \
-			$(SRC_DIR)moves/moves_a.c $(SRC_DIR)moves/moves_b.c \
-			$(SRC_DIR)moves/duo_moves.c
-OBJ_FILES = $(SRC_FILES:.c=.o)
+SRC_FILES = main.c \
+			utils/args_tester.c utils/ft_split.c utils/chain_list_utils.c \
+			moves/push.c moves/swap.c moves/reverse_rotate.c moves/rotate.c \
+
+OBJ_FILES = $(addprefix $(OBJ_DIR), $(SRC_FILES:.c=.o))
 
 # Définition des couleurs ANSI
 RESET   = \033[0m
@@ -36,25 +35,27 @@ RED     = \033[31m
 all : $(NAME)
 
 $(NAME) : $(OBJ_FILES)
-	@$(CC) $(CFLAGS) -o $@ $^
-	@echo "push_swap $(GREEN)READY\n$(RESET)"
-	@echo "######### executing push_swap #########"
-	@./$(NAME) $(ARGS)
-	@ mv $(OBJ_FILES) ./obj
+	@ $(CC) $(CFLAGS) -o $@ $^
+	@ echo "$(NAME) $(GREEN)READY$(RESET)"
+	@ echo "######### executing $(NAME) #########"
+	@ ./$(NAME) $(ARGS)
 
-%.o: %.c | $(OBJ_DIR)
-	@$(CC) $(CFLAGS) -o $@ -c $<
+$(OBJ_DIR)%.o : $(SRC_DIR)%.c | $(OBJ_DIR)
+	@ $(CC) $(CFLAGS) -o $@ -c $<
 
-v : all
-	@$(VALGRIND) ./$(NAME) $(ARGS)
+$(OBJ_DIR) :
+	@ mkdir -p $(OBJ_DIR)
+	@ mkdir -p $(OBJ_DIR)utils
+	@ mkdir -p $(OBJ_DIR)moves
 
 clean :
-	@$(RM) $(OBJ_FILES)
-	@echo "clean $(GREEN)O.K$(RESET)"
+	@ $(RM) $(OBJ_FILES)
+	@ $(RM) -rf $(OBJ_DIR)
+	@ echo "clean $(GREEN)O.K$(RESET)"
 
 fclean : clean
-	@$(RM) $(NAME)
-	@echo "fclean $(GREEN)O.K$(RESET)"
+	@ $(RM) $(NAME)
+	@ echo "fclean $(GREEN)O.K$(RESET)"
 
 re : fclean all
 

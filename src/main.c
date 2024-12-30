@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:43:39 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/30 12:07:04 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/30 14:13:47 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,12 +98,15 @@ int	main(int ac, char **av)
 	stack_b = NULL;
 	push_swap(&stack_a, &stack_b);
 	i = 0;
-	while (split_av[i])
+	if (split_av)
 	{
-		free(split_av[i]);
-		++i;
+		while (split_av[i])
+		{
+			free(split_av[i]);
+			++i;
+		}
+		free(split_av);
 	}
-	free(split_av);
 	ft_free_node(stack_a);
 	return (EXIT_SUCCESS);
 }

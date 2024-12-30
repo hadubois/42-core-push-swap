@@ -1,34 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   duo_moves.c                                        :+:      :+:    :+:   */
+/*   reverse_rotate.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/27 10:50:23 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/30 11:50:29 by hadubois         ###   ########.fr       */
+/*   Created: 2024/12/30 14:30:47 by hadubois          #+#    #+#             */
+/*   Updated: 2024/12/30 14:58:09 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "../../include/push_swap.h"
 
-void	ss(t_list **a, t_list **b)
+static void	reverse_rotate(t_list **list)
 {
-	sa(a);
-	sb(b);
-	printf("ss");
+	if (!(*list))
+		return ;
+	(*list) = (*list)->prev;
 }
 
-void	rr(t_list **a, t_list **b)
+void	rra(t_list **a)
 {
-	ra(a);
-	rb(b);
-	printf("rr");
+	reverse_rotate(a);
+	printf("rra\n");
+}
+
+void	rrb(t_list **b)
+{
+	reverse_rotate(b);
+	printf("rrb\n");
 }
 
 void	rrr(t_list **a, t_list **b)
 {
-	rra(a);
-	rrb(b);
+	reverse_rotate(a);
+	reverse_rotate(b);
 	printf("rrr");
 }
