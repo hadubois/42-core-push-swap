@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:43:39 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/30 14:13:47 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/30 16:23:39 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,23 +57,16 @@ size_t	ft_size_node(t_list *head)
 
 void	push_swap(t_list **a, t_list **b)
 {
-	pb(a, b);
-	printf("\nstack a -> ");
-	ft_print_node((*a));
-	printf("stack b -> ");
-	ft_print_node((*b));
+	size_t	size_a;
 
-	pb(a, b);
-	printf("\nstack a -> ");
+	size_a = ft_size_node((*a));
+	while (size_a > 3)
+	{
+		pb(a, b);
+		size_a = ft_size_node((*a));
+	}
+	ft_sort_tree_arg(a);
 	ft_print_node((*a));
-	printf("stack b -> ");
-	ft_print_node((*b));
-
-	ss(a, b);
-	printf("\nstack a -> ");
-	ft_print_node((*a));
-	printf("stack b -> ");
-	ft_print_node((*b));
 }
 
 int	main(int ac, char **av)

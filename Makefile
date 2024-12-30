@@ -6,7 +6,7 @@
 #    By: hadubois <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/16 15:31:36 by hadubois          #+#    #+#              #
-#    Updated: 2024/12/30 15:07:00 by hadubois         ###   ########.fr        #
+#    Updated: 2024/12/30 16:37:31 by hadubois         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,7 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 VALGRIND = valgrind --leak-check=full
-ARGS = "1 2 3 4"
+ARGS = "3 1 2"
 
 INCLUDE = ./include/
 SRC_DIR = ./src/
@@ -23,6 +23,7 @@ OBJ_DIR = ./obj/
 
 SRC_FILES = main.c \
 			utils/args_tester.c utils/ft_split.c utils/chain_list_utils.c \
+			utils/chain_list_utils2.c \
 			moves/push.c moves/swap.c moves/reverse_rotate.c moves/rotate.c \
 
 OBJ_FILES = $(addprefix $(OBJ_DIR), $(SRC_FILES:.c=.o))
