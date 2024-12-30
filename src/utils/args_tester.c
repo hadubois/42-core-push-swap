@@ -6,11 +6,11 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:01:42 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/24 11:56:27 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/30 11:50:38 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../../include/push_swap.h"
 
 static int	ft_isint(char *str)
 {

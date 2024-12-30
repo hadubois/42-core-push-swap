@@ -6,11 +6,11 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 10:50:23 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/27 10:59:04 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/30 11:50:29 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../../include/push_swap.h"
 
 void	ss(t_list **a, t_list **b)
 {

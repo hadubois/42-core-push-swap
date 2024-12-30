@@ -6,11 +6,11 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:43:39 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/26 11:21:51 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/30 11:51:05 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../include/push_swap.h"
 
 long	ft_atol(const char *nptr)
 {
@@ -53,6 +53,27 @@ size_t	ft_size_node(t_list *head)
 			return (count);
 	}
 	return (count);
+}
+
+void	push_swap(t_list **a, t_list **b)
+{
+	pb(a, b);
+	printf("\nstack a -> ");
+	ft_print_node((*a));
+	printf("stack b -> ");
+	ft_print_node((*b));
+
+	pb(a, b);
+	printf("\nstack a -> ");
+	ft_print_node((*a));
+	printf("stack b -> ");
+	ft_print_node((*b));
+
+	ss(a, b);
+	printf("\nstack a -> ");
+	ft_print_node((*a));
+	printf("stack b -> ");
+	ft_print_node((*b));
 }
 
 int	main(int ac, char **av)

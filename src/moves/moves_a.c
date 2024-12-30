@@ -6,11 +6,11 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 11:06:16 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/27 11:13:51 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/30 11:56:41 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../../include/push_swap.h"
 
 void	sa(t_list **a)
 {
@@ -66,5 +66,5 @@ void	pb(t_list **a, t_list **b)
 		(*b)->prev->next = temp;
 		(*b)->prev = temp;
 	}
-	printf
+	printf("pb\n");
 }

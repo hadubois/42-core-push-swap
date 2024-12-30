@@ -6,11 +6,11 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/24 11:58:32 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/24 11:59:42 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/30 11:50:51 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../../include/push_swap.h"
 
 static size_t	ft_count_words(const char *s, char c)
 {
