@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:01:42 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/30 11:50:38 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/31 11:39:19 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,6 @@ static int	ft_test_unique_arg(char **av)
 int	ft_test_several_args(int ac, char **av)
 {
 	size_t	i;
-	size_t	j;
 	int		test_unique;
 	char	**split_av;
 
@@ -86,13 +85,6 @@ int	ft_test_several_args(int ac, char **av)
 	{
 		split_av = ft_split(av[1], ' ');
 		test_unique = ft_test_unique_arg(split_av);
-		j = 0;
-		while (split_av[j])
-		{
-			free(split_av[j]);
-			j++;
-		}
-		free(split_av);
 		return (test_unique);
 	}
 	i = 0;

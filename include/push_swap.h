@@ -6,7 +6,7 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 15:30:02 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/30 15:20:31 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/31 12:04:07 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,22 @@ typedef struct t_list
 	struct t_list	*prev;
 }	t_list;
 
-char	**ft_split(char const *s, char c);
-int		ft_test_several_args(int ac, char **av);
-long	ft_atol(const char *nptr);
-t_list	*ft_fill_stack(size_t ac, char **av);
-void	ft_free_node(t_list *head);
-void	ft_print_node(t_list *head);
 void	push_swap(t_list **a, t_list **b);
+long	ft_atol(const char *nptr);
+int		ft_test_several_args(int ac, char **av);
+char	**ft_split(char const *s, char c);
+t_list	*ft_fill_stack(size_t ac, char **av);
+
+void	ft_print_node(t_list *head);
+void	ft_free_node(t_list *head);
+size_t	ft_size_list(t_list *head);
+int		ft_find_min_value(t_list *list);
+int		ft_find_max_value(t_list *list);
+void	ft_put_on_top(t_list **list, int value);
+void	ft_put_in_right_place_in_a(t_list **a, t_list **b);
+void	ft_put_in_right_place_in_b(t_list **a, t_list **b);
+int		ft_find_index_value(t_list *list, int value);
+int		ft_find_cible(t_list *list, int	value);
 
 void	sa(t_list **a);
 void	ra(t_list **a);

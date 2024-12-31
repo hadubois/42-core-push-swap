@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:44:06 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/30 11:50:45 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/31 08:08:58 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,21 +23,6 @@ t_list	*ft_create_node(int data, t_list *next, t_list *prev)
 	new_node->next = next;
 	new_node->prev = prev;
 	return (new_node);
-}
-
-void	ft_print_node(t_list *head)
-{
-	t_list	*first;
-
-	first = head;
-	while (head)
-	{
-		printf("%d -> ", head->data);
-		head = head->next;
-		if (head == first)
-			break ;
-	}
-	printf("NULL \n");
 }
 
 t_list	*ft_add_at_end(t_list *head, int value)
@@ -67,6 +52,21 @@ t_list	*ft_add_at_end(t_list *head, int value)
 	head->prev = new_node;
 	new_node->next = head;
 	return (head);
+}
+
+void	ft_print_node(t_list *head)
+{
+	t_list	*first;
+
+	first = head;
+	while (head)
+	{
+		printf("%d -> ", head->data);
+		head = head->next;
+		if (head == first)
+			break ;
+	}
+	printf("NULL \n");
 }
 
 void	ft_free_node(t_list *head)

@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 14:37:31 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/30 15:02:46 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/31 10:09:18 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../include/push_swap.h"
@@ -15,35 +15,35 @@ void	push(t_list **dest, t_list **src)
 {
 	t_list	*temp;
 
-	temp = (*dest);
-	if ((*dest) == (*dest)->next)
-		(*dest) = NULL;
+	temp = (*src);
+	if ((*src) == (*src)->next)
+		(*src) = NULL;
 	else
 	{
-		(*dest)->prev->next = (*dest)->next;
-		(*dest)->next->prev = (*dest)->prev;
-		(*dest) = (*dest)->next;
+		(*src)->prev->next = (*src)->next;
+		(*src)->next->prev = (*src)->prev;
+		(*src) = (*src)->next;
 	}
-	if (!(*src))
+	if (!(*dest))
 	{
-		(*src) = temp;
-		(*src)->next = (*src);
-		(*src)->prev = (*src);
+		(*dest) = temp;
+		(*dest)->next = (*dest);
+		(*dest)->prev = (*dest);
 	}
 	else
 	{
-		temp->next = (*src);
-		temp->prev = (*src)->prev;
-		(*src)->prev->next = temp;
-		(*src)->prev = temp;
-		(*src) = (*src)->prev;
+		temp->next = (*dest);
+		temp->prev = (*dest)->prev;
+		(*dest)->prev->next = temp;
+		(*dest)->prev = temp;
+		(*dest) = (*dest)->prev;
 	}
 }
 
 void	pa(t_list **dest, t_list **src)
 {
 	push(dest, src);
-	printf("pb\n");
+	printf("pa\n");
 }
 
 void	pb(t_list **dest, t_list **src)
