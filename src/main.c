@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:43:39 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/31 17:02:15 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/31 17:16:43 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,11 +48,14 @@ void	push_swap(t_list **a, t_list **b)
 	{
 		if ((*a)->data <= max_in_chunk)
 		{
-			pb(b, a);
-			size_b = ft_size_list(*b);
+			if (size_b > 2)
+				ft_put_in_right_place_in_b(a, b);
+			else
+				pb(b, a);
 		}
 		else
 			ra(a);
+		size_b = ft_size_list(*b);
 	}
 
 	max_in_chunk = ft_find_max_in_chunk(*a, chunk);
@@ -60,7 +63,7 @@ void	push_swap(t_list **a, t_list **b)
 	{
 		if ((*a)->data <= max_in_chunk)
 		{
-			pb(b, a);
+			ft_put_in_right_place_in_b(a, b);
 			size_b = ft_size_list(*b);
 		}
 		else
@@ -72,7 +75,7 @@ void	push_swap(t_list **a, t_list **b)
 	{
 		if ((*a)->data <= max_in_chunk)
 		{
-			pb(b, a);
+			ft_put_in_right_place_in_b(a, b);
 			size_b = ft_size_list(*b);
 		}
 		else
@@ -81,7 +84,7 @@ void	push_swap(t_list **a, t_list **b)
 
 	while (size_a > 3)
 	{
-		pb(b, a);
+		ft_put_in_right_place_in_b(a, b);
 		size_a = ft_size_list(*a);
 	}
 
