@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 09:11:45 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/31 10:54:59 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/31 15:14:44 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,19 +43,19 @@ void	ft_put_in_right_place_in_a(t_list **a, t_list **b)
 
 	if ((*b)->data < min_value_in_a)
 	{
-		ft_put_on_top(a, min_value_in_a);
+		ft_put_on_top_of_a(a, min_value_in_a);
 		pa(a, b);
 	}
 	else if ((*b)->data > max_value_in_a)
 	{
-		ft_put_on_top(a, min_value_in_a);
+		ft_put_on_top_of_a(a, min_value_in_a);
 		pa(a, b);
 	}
 	else
 	{
 		cible = ft_find_cible(*a, (*b)->data);
 		if (ft_find_index_value(*a, cible) != 0)
-			ft_put_on_top(a, cible);
+			ft_put_on_top_of_a(a, cible);
 		pa(a, b);
 	}
 }

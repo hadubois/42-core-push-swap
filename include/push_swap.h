@@ -6,7 +6,7 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 15:30:02 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/31 12:04:07 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/31 15:12:40 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,12 +31,14 @@ int		ft_test_several_args(int ac, char **av);
 char	**ft_split(char const *s, char c);
 t_list	*ft_fill_stack(size_t ac, char **av);
 
-void	ft_print_node(t_list *head);
+void	ft_print_lists(t_list *a, t_list *b);
+
 void	ft_free_node(t_list *head);
 size_t	ft_size_list(t_list *head);
 int		ft_find_min_value(t_list *list);
 int		ft_find_max_value(t_list *list);
-void	ft_put_on_top(t_list **list, int value);
+void	ft_put_on_top_of_a(t_list **list, int value);
+void	ft_put_on_top_of_b(t_list **list, int value);
 void	ft_put_in_right_place_in_a(t_list **a, t_list **b);
 void	ft_put_in_right_place_in_b(t_list **a, t_list **b);
 int		ft_find_index_value(t_list *list, int value);
@@ -54,5 +56,5 @@ void	ss(t_list **a, t_list **b);
 void	rr(t_list **a, t_list **b);
 void	rrr(t_list **a, t_list **b);
 
-void	ft_sort_tree_arg(t_list **a);
+void	ft_sort_three_args(t_list **a);
 #endif

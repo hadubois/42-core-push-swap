@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:43:39 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/31 12:06:12 by hadubois         ###   ########.fr       */
+/*   Updated: 2024/12/31 15:20:37 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,33 +17,33 @@ void	push_swap(t_list **a, t_list **b)
 	size_t	size_a;
 	size_t	size_b;
 
-	printf("[init]\n");
-	ft_print_node((*a));
-	ft_print_node((*b));
-	printf("\n");
-
-	size_a = ft_size_list((*a));
-
-	while (size_a > 3 && size_b >= 2)
-	{
-		ft_put_in_right_place_in_b(a, b);
-		size_a = ft_size_list((*a));
-	}
-
-
-	ft_sort_tree_arg(a);
+	ft_print_lists(*a, *b);
+//step[1]
+	size_a = ft_size_list(*a);
 	size_b = ft_size_list(*b);
-
-	while (size_b > 0)
+	while (size_a > 3 && size_b != 2)
 	{
-		ft_put_in_right_place_in_a(a, b);
+		pb(b, a);
+		size_a = ft_size_list(*a);
 		size_b = ft_size_list(*b);
 	}
+//step [2]
+	while (size_a > 3)
+	{
+		ft_put_in_right_place_in_b(a ,b);
+		size_a = ft_size_list(*a);
+	}
 
-	ft_put_on_top(a, ft_find_min_value(*a));
-	printf("\n[end]\n");
-	ft_print_node((*a));
-	ft_print_node((*b));
+//step[fianl -2]
+	ft_sort_three_args(a);
+
+//step[final -1]
+	while (*b)
+	ft_put_in_right_place_in_a(a, b);
+
+//step[final]
+	ft_put_on_top_of_a(a, ft_find_min_value(*a));
+	ft_print_lists(*a, *b);
 }
 
 int	main(int ac, char **av)
