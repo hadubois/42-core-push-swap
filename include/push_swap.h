@@ -6,7 +6,7 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 15:30:02 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/31 15:12:40 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/01 13:35:16 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ void	ft_put_in_right_place_in_a(t_list **a, t_list **b);
 void	ft_put_in_right_place_in_b(t_list **a, t_list **b);
 int		ft_find_index_value(t_list *list, int value);
 int		ft_find_cible(t_list *list, int	value);
+int		ft_find_cible_in_b(t_list *list, int value);
 
 void	sa(t_list **a);
 void	ra(t_list **a);

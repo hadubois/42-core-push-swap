@@ -6,13 +6,13 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:56:50 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/31 15:15:37 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/01 14:05:18 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-static int	ft_find_cible_in_b(t_list *list, int value)
+int	ft_find_cible_in_b(t_list *list, int value)
 {
 	int	cible;
 	t_list	*first;

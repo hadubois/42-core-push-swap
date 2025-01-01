@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 13:57:22 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/31 14:13:44 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/01 13:30:32 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,10 @@ static void	ft_print_node(t_list *head)
 
 void	ft_print_lists(t_list *a, t_list *b)
 {
+	printf("\n");
 	printf("STACK A ->");
 	ft_print_node(a);
 	printf("STACK B ->");
 	ft_print_node(b);
+	printf("\n");
 }
