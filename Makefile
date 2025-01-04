@@ -6,7 +6,7 @@
 #    By: hadubois <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/16 15:31:36 by hadubois          #+#    #+#              #
-#    Updated: 2025/01/04 11:51:28 by hadubois         ###   ########.fr        #
+#    Updated: 2025/01/04 13:04:02 by hadubois         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,7 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 VALGRIND = valgrind --leak-check=full
-ARGS = "2 4 6 3 1 5"
+ARGS = "3 2 1"
 
 INCLUDE = ./include/
 SRC_DIR = ./src/

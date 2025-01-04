@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 14:37:31 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 11:05:05 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 15:09:10 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../include/push_swap.h"
@@ -16,14 +16,11 @@ static void	push(t_list **dest, t_list **src)
 	t_list	*temp;
 
 	temp = (*src);
-	if ((*src) == (*src)->next)
+	(*src)->prev->next = (*src)->next;
+	(*src)->next->prev = (*src)->prev;
+	(*src) = (*src)->next;
+	if (temp == temp->next)
 		(*src) = NULL;
-	else
-	{
-		(*src)->prev->next = (*src)->next;
-		(*src)->next->prev = (*src)->prev;
-		(*src) = (*src)->next;
-	}
 	if (!(*dest))
 	{
 		(*dest) = temp;

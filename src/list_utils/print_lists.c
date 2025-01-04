@@ -6,35 +6,70 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 13:57:22 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 11:56:37 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 14:59:38 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-static void	ft_print_all_nodes(t_list *head)
+void	print_single_list(t_list *head, char side)
 {
-	static size_t	state;
 	t_list	*first;
 
-	state = 0;
+	if (!head)
+		exit(fprintf(stderr, "(trying to print empty list)\n"));
 	first = head;
 	while (head)
 	{
-		if (state == 0)
+		if (side == 'a')
 			printf("%3d |\n", head->value);
-		else
-			printf("%3d\n", head->value);
+		else if (side == 'b')
+			printf("    | %d\n", head->value);
 		head = head->next;
 		if (head == first)
 			break ;
 	}
-	++state;
 }
 
-void	ft_print_lists(t_list *a, t_list *b)
+static void	print_list_header(void)
 {
 	printf(" A  |  B \n");
-	ft_print_all_nodes(a);
-	ft_print_all_nodes(b);
+	printf("¯¯¯¯¯¯¯¯¯\n");
+}
+
+static void	exeption_case(t_list *a, t_list *b)
+{
+	if (!a)
+		return (print_single_list(b, 'b'));
+	if (!b)
+		return (print_single_list(a, 'a'));
+}
+
+void	print_lists(t_list *a, t_list *b)
+{
+	t_list	*first_a;
+	t_list	*first_b;
+
+	print_list_header();
+	if (!a || !b)
+		return (exeption_case(a, b));
+	printf("%3d | %d\n", a->value, b->value);
+	first_a = a;
+	first_b = b;
+	a = a->next;
+	b = b->next;
+	while (a != first_a || b != first_b)
+	{
+		if (a != first_a)
+			printf("%3d | ", a->value);
+		if (a != first_a)
+			a = a->next;
+		else
+			printf("    | ");
+		if (b != first_b)
+			printf("%d", b->value);
+		if (b != first_b)
+			b = b->next;
+		printf("\n");
+	}
 }

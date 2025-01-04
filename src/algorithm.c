@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 11:19:09 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 11:52:43 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 15:10:28 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,10 @@
 
 void	push_swap(t_list **a, t_list **b)
 {
-	(void)a;
-	(void)b;
-	printf("Hello World\n");
+	print_lists(*a, *b);
+
+	push_in('b', b, a);
+	push_in('b', b, a);
+
+	print_lists(*a, *b);
 }
