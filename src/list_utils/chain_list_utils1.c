@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:21:36 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 11:43:39 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:57:36 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ size_t	find_index_of(int value, t_list *list)
 	index_value = 0;
 	while (list)
 	{
-		if (list->data == value)
+		if (list->value == value)
 			return (index_value);
 		++index_value;
 		list = list->next;
@@ -56,11 +56,11 @@ int	find_max_value_in(t_list *list)
 	if (!list)
 		exit(-1);
 	first = list;
-	max_value = list->data;
+	max_value = list->value;
 	while (list)
 	{
-		if (list->data > max_value)
-			max_value = list->data;
+		if (list->value > max_value)
+			max_value = list->value;
 		list = list->next;
 		if (list == first)
 			break ;
@@ -77,8 +77,8 @@ int	find_cible_of(int value, t_list *list)
 	cible = find_max_value_in(list);
 	while (list)
 	{
-		if (list->data > value && list->data < cible)
-			cible = list->data;
+		if (list->value > value && list->value < cible)
+			cible = list->value;
 		list = list->next;
 		if (list == first)
 			break;
@@ -94,11 +94,11 @@ int	find_min_value_in(t_list *list)
 	if (!list)
 		exit(-1);
 	first = list;
-	min_value = list->data;
+	min_value = list->value;
 	while (list)
 	{
-		if (list->data < min_value)
-			min_value = list->data;
+		if (list->value < min_value)
+			min_value = list->value;
 		list = list->next;
 		if (list == first)
 			break ;

@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 10:59:53 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 11:40:26 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:55:53 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 void	sort_three_args_in_a(t_list **a)
 {
-	if ((*a)->data > (*a)->next->data && (*a)->data > (*a)->prev->data)
+	if ((*a)->value > (*a)->next->value && (*a)->value > (*a)->prev->value)
 		rotate('a', a);
-	else if ((*a)->next->data > (*a)->prev->data)
+	else if ((*a)->next->value > (*a)->prev->value)
 		reverse_rotate('a', a);
-	if ((*a)->data > (*a)->next->data)
+	if ((*a)->value > (*a)->next->value)
 		swap('a', a);
 }

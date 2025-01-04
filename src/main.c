@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:43:39 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 11:50:58 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:57:19 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,16 +53,16 @@ int	ft_less_cost(t_list *a, t_list *b)
 
 	if (!a)
 		exit(-1);
-	temp_cost = ft_find_cost(a->data, a, b);
-	value = a->data;
+	temp_cost = ft_find_cost(a->value, a, b);
+	value = a->value;
 	first = a;
 	while (a)
 	{
-		current_cost = ft_find_cost(a->data, a, b);
+		current_cost = ft_find_cost(a->value, a, b);
 		if (temp_cost > current_cost)
 		{
 				temp_cost = current_cost;
-				value = a->data;
+				value = a->value;
 		}
 		a = a->next;
 		if (a == first)
@@ -80,7 +80,7 @@ int	ft_the_chosen_one(t_list *a, t_list *b, int chunk_max)
 	int		hold2;
 
 	first = a;
-	nb1 = a->data;
+	nb1 = a->value;
 	while (a)
 	{
 		if (nb1 < chunk_max)
@@ -89,11 +89,11 @@ int	ft_the_chosen_one(t_list *a, t_list *b, int chunk_max)
 			break ;
 		}
 		a = a->next;
-		nb1 = a->data;
+		nb1 = a->value;
 		if (a == first)
 			break ;
 	}
-	nb2 = a->data;
+	nb2 = a->value;
 	while (a)
 	{
 		if (nb1 < chunk_max)
@@ -102,7 +102,7 @@ int	ft_the_chosen_one(t_list *a, t_list *b, int chunk_max)
 			break ;
 		}
 		a = a->prev;
-		nb2 = a->data;
+		nb2 = a->value;
 		if (a == first)
 			break ;
 	}

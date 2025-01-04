@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 14:15:16 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 10:10:59 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:58:06 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,9 @@ void	swap(char stack, t_list **list)
 
 	if (!(*list))
 		return ;
-	temp = (*list)->data;
-	(*list)->data = (*list)->next->data;
-	(*list)->next->data = temp;
+	temp = (*list)->value;
+	(*list)->value = (*list)->next->value;
+	(*list)->next->value = temp;
 	if (stack == 'a')
 		printf("sa\n");
 	if (stack == 'b')

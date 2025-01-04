@@ -6,20 +6,20 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:44:06 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 11:53:23 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:56:14 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-static t_list	*ft_create_node(int data, t_list *next, t_list *prev)
+static t_list	*ft_create_node(int value, t_list *next, t_list *prev)
 {
 	t_list	*new_node;
 
 	new_node = malloc(sizeof(t_list));
 	if (!new_node)
 		return (NULL);
-	new_node->data = data;
+	new_node->value = value;
 	new_node->next = next;
 	new_node->prev = prev;
 	return (new_node);
@@ -34,7 +34,7 @@ static t_list	*ft_add_at_end(t_list *head, int value)
 	new_node = malloc(sizeof(t_list));
 	if (!new_node)
 		return (head);
-	new_node->data = value;
+	new_node->value = value;
 	new_node->next = NULL;
 	new_node->prev = NULL;
 	if (!head)

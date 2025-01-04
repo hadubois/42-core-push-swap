@@ -6,7 +6,7 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 15:30:02 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 11:39:25 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:55:12 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 
 typedef struct t_list
 {
-	int				data;
+	int				value;
 	struct t_list	*next;
 	struct t_list	*prev;
 }	t_list;
