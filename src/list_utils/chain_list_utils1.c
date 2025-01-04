@@ -1,0 +1,107 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   chain_list_utils1.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/30 15:21:36 by hadubois          #+#    #+#             */
+/*   Updated: 2025/01/04 11:43:39 by hadubois         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+size_t	find_index_of(int value, t_list *list)
+{
+	size_t	index_value;
+	t_list	*first;
+
+	first = list;
+	index_value = 0;
+	while (list)
+	{
+		if (list->data == value)
+			return (index_value);
+		++index_value;
+		list = list->next;
+		if (list == first)
+			break;
+	}
+	exit(fprintf(stderr, "(index not found)\n"));
+}
+
+size_t	size_of(t_list *head)
+{
+	size_t	count;
+	t_list	*first;
+
+	count = 0;
+	first = head;
+	while (head)
+	{
+		count++;
+		head = head->next;
+		if (head == first)
+			return (count);
+	}
+	return (count);
+}
+
+int	find_max_value_in(t_list *list)
+{
+	int	max_value;
+	t_list	*first;
+
+	if (!list)
+		exit(-1);
+	first = list;
+	max_value = list->data;
+	while (list)
+	{
+		if (list->data > max_value)
+			max_value = list->data;
+		list = list->next;
+		if (list == first)
+			break ;
+	}
+	return (max_value);
+}
+
+int	find_cible_of(int value, t_list *list)
+{
+	int	cible;
+	t_list	*first;
+
+	first = list;
+	cible = find_max_value_in(list);
+	while (list)
+	{
+		if (list->data > value && list->data < cible)
+			cible = list->data;
+		list = list->next;
+		if (list == first)
+			break;
+	}
+	return (cible);
+}
+
+int	find_min_value_in(t_list *list)
+{
+	int	min_value;
+	t_list	*first;
+
+	if (!list)
+		exit(-1);
+	first = list;
+	min_value = list->data;
+	while (list)
+	{
+		if (list->data < min_value)
+			min_value = list->data;
+		list = list->next;
+		if (list == first)
+			break ;
+	}
+	return (min_value);
+}

@@ -1,27 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   chain_list_utils3.c                                :+:      :+:    :+:   */
+/*   put_in_right_place_in_b.c                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/31 09:11:45 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/31 15:14:44 by hadubois         ###   ########.fr       */
+/*   Created: 2024/12/31 10:56:50 by hadubois          #+#    #+#             */
+/*   Updated: 2025/01/04 11:48:55 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-int	ft_find_cible(t_list *list, int	value)
+/**
+int	ft_find_cible_in_b(t_list *list, int value)
 {
 	int	cible;
 	t_list	*first;
 
 	first = list;
-	cible = ft_find_max_value(list);
+	cible = ft_find_min_value(list);
 	while (list)
 	{
-		if (list->data > value && list->data < cible)
+		if (list->data < value && list->data > cible)
 			cible = list->data;
 		list = list->next;
 		if (list == first)
@@ -30,32 +31,33 @@ int	ft_find_cible(t_list *list, int	value)
 	return (cible);
 }
 
-void	ft_put_in_right_place_in_a(t_list **a, t_list **b)
+void	ft_put_in_right_place_in_b(t_list **a, t_list **b)
 {
-	int	min_value_in_a;
-	int	max_value_in_a;
+	int	min_value_in_b;
+	int	max_value_in_b;
 	int	cible;
 	
 	if (!(*a) || !(*b))
 		return ;
-	min_value_in_a = ft_find_min_value(*a);
-	max_value_in_a = ft_find_max_value(*a);
+	min_value_in_b = ft_find_min_value(*b);
+	max_value_in_b = ft_find_max_value(*b);
 
-	if ((*b)->data < min_value_in_a)
+	if ((*a)->data < min_value_in_b)
 	{
-		ft_put_on_top_of_a(a, min_value_in_a);
-		pa(a, b);
+		ft_put_on_top_of_b(b, max_value_in_b);
+		pb(b, a);
 	}
-	else if ((*b)->data > max_value_in_a)
+	else if ((*a)->data > max_value_in_b)
 	{
-		ft_put_on_top_of_a(a, min_value_in_a);
-		pa(a, b);
+		ft_put_on_top_of_b(b, max_value_in_b);
+		pb(b, a);
 	}
 	else
 	{
-		cible = ft_find_cible(*a, (*b)->data);
-		if (ft_find_index_value(*a, cible) != 0)
-			ft_put_on_top_of_a(a, cible);
-		pa(a, b);
+		cible = ft_find_cible_in_b(*b, (*a)->data);
+		if (ft_find_index_value(*b, cible) != 0)
+			ft_put_on_top_of_b(b, cible);
+		pb(b, a);
 	}
 }
+*/

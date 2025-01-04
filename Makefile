@@ -6,7 +6,7 @@
 #    By: hadubois <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/16 15:31:36 by hadubois          #+#    #+#              #
-#    Updated: 2025/01/01 13:39:32 by hadubois         ###   ########.fr        #
+#    Updated: 2025/01/04 11:51:28 by hadubois         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,17 +15,18 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 VALGRIND = valgrind --leak-check=full
-ARGS ="2 4 6 3 1 5"
+ARGS = "2 4 6 3 1 5"
 
 INCLUDE = ./include/
 SRC_DIR = ./src/
 OBJ_DIR = ./obj/
 
-SRC_FILES = main.c \
-			utils/args_tester.c utils/ft_split.c utils/push_swap_utils.c \
-			utils/ft_print_lists.c utils/chain_list_utils.c \
-			utils/chain_list_utils2.c utils/chain_list_utils3.c \
-			utils/put_in_right_place_in_b.c\
+SRC_FILES = main.c  algorithm.c\
+			utils/ft_split.c utils/ft_atol.c utils/args_tester.c \
+			list_utils/sort_three_last_args.c \
+			list_utils/fill_stack.c list_utils/print_lists.c \
+			list_utils/chain_list_utils1.c list_utils/chain_list_utils2.c \
+			list_utils/put_in_right_place_in_b.c\
 			moves/push.c moves/swap.c moves/reverse_rotate.c moves/rotate.c \
 
 OBJ_FILES = $(addprefix $(OBJ_DIR), $(SRC_FILES:.c=.o))
@@ -49,6 +50,7 @@ $(OBJ_DIR)%.o : $(SRC_DIR)%.c | $(OBJ_DIR)
 $(OBJ_DIR) :
 	@ mkdir -p $(OBJ_DIR)
 	@ mkdir -p $(OBJ_DIR)utils
+	@ mkdir -p $(OBJ_DIR)list_utils
 	@ mkdir -p $(OBJ_DIR)moves
 
 clean :

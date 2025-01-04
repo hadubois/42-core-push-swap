@@ -6,12 +6,12 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 14:37:31 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/31 10:09:18 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:05:05 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../include/push_swap.h"
 
-void	push(t_list **dest, t_list **src)
+static void	push(t_list **dest, t_list **src)
 {
 	t_list	*temp;
 
@@ -40,14 +40,11 @@ void	push(t_list **dest, t_list **src)
 	}
 }
 
-void	pa(t_list **dest, t_list **src)
+void	push_in(char stack, t_list **dest, t_list **src)
 {
 	push(dest, src);
-	printf("pa\n");
-}
-
-void	pb(t_list **dest, t_list **src)
-{
-	push(dest, src);
-	printf("pb\n");
+	if (stack == 'a')
+		printf("pa\n");
+	if (stack == 'b')
+		printf("pb\n");
 }

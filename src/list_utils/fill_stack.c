@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   chain_list_utils.c                                 :+:      :+:    :+:   */
+/*   fill_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:44:06 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/31 14:12:38 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:53:23 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ static t_list	*ft_add_at_end(t_list *head, int value)
 	return (head);
 }
 
-t_list	*ft_fill_stack(size_t ac, char **av)
+t_list	*fill_stack(size_t ac, char **av)
 {
 	size_t	i;
 	t_list	*head;
@@ -68,24 +68,4 @@ t_list	*ft_fill_stack(size_t ac, char **av)
 	while (av[++i])
 		ft_add_at_end(head, atoi(av[i]));
 	return (head);
-}
-
-void	ft_free_node(t_list *head)
-{
-	t_list	*temp;
-	t_list	*first;
-
-	first = head;
-	while (head)
-	{
-		temp = head;
-		if (head->next != first)
-		{
-			head = head->next;
-			free(temp);
-		}
-		else
-			break ;
-	}
-	free(head);
 }

@@ -6,12 +6,13 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:43:39 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/01 15:54:19 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:50:58 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/push_swap.h"
 
+/*
 int	ft_find_max_in_chunk(t_list *list, int chunk, int min)
 {
 	int	count;
@@ -109,51 +110,22 @@ int	ft_the_chosen_one(t_list *a, t_list *b, int chunk_max)
 		return (nb2);
 	return (nb1);
 }
-
-void	push_swap(t_list **a, t_list **b)
-{
-	int	to_push;
-	size_t	size_a;
-	size_t	size_b;
-
-	size_a = ft_size_list(*a);
-	size_b = ft_size_list(*b);
-	ft_print_lists(*a, *b);
-
-	while (size_a > 3)
-	{
-		if (size_b < 2)
-			pb(b, a);
-		else
-			break;
-		size_a = ft_size_list(*a);
-		size_b = ft_size_list(*b);
-	}
-	ft_sort_three_args(a);
-
-	while (*b)
-		ft_put_in_right_place_in_a(a, b);
-
-	ft_put_on_top_of_a(a, ft_find_min_value(*a));
-
-	ft_print_lists(*a, *b);
-}
-
+*/
 int	main(int ac, char **av)
 {
 	t_list	*stack_a;
 	t_list	*stack_b;
 	char	**split_av;
 
-	if (ac <= 1 || !av[1] || !ft_test_several_args(ac, av))
+	if (ac <= 1 || !av[1] || !test_several_args(ac, av))
 		return (write(2, "Error\n", 6), printf(("(args K.O)\n")), EXIT_FAILURE);
 	if (ac == 2)
 	{
 		split_av = ft_split(av[1], ' ');
-		stack_a = ft_fill_stack(ac, split_av);
+		stack_a = fill_stack(ac, split_av);
 	}
 	else
-		stack_a = ft_fill_stack(ac, av);
+		stack_a = fill_stack(ac, av);
 	if (!stack_a)
 		return (fprintf(stderr, "fail to create stack_a\n"), EXIT_FAILURE);
 	stack_b = NULL;

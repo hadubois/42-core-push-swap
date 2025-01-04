@@ -6,34 +6,26 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 14:28:27 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/30 14:59:06 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 10:11:02 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-static void	rotate(t_list **list)
+void	rotate(char stack, t_list **list)
 {
 	if (!(*list))
 		return ;
 	(*list) = (*list)->next;
-}
-
-void	ra(t_list **a)
-{
-	rotate(a);
-	printf("ra\n");
-}
-
-void	rb(t_list **b)
-{
-	rotate(b);
-	printf("rb\n");
+	if (stack == 'a')
+		printf("ra\n");
+	if (stack == 'b')
+		printf("rb\n");
 }
 
 void	rr(t_list **a, t_list **b)
 {
-	rotate(a);
-	rotate(b);
+	rotate('\0', a);
+	rotate('\0', b);
 	printf("rr\n");
 }

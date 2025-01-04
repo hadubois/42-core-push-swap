@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:01:42 by hadubois          #+#    #+#             */
-/*   Updated: 2024/12/31 14:11:04 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:37:31 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ static int	ft_test_unique_arg(char **av)
 	return (1);
 }
 
-int	ft_test_several_args(int ac, char **av)
+int	test_several_args(int ac, char **av)
 {
 	size_t	i;
 	int		test_unique;
