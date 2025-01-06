@@ -6,7 +6,7 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 15:30:02 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 12:06:37 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/06 10:59:17 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,11 +36,11 @@ void	rrr(t_list **a, t_list **b);
 void	rr(t_list **a, t_list **b);
 void	ss(t_list **a, t_list **b);
 //utils
+int		test_several_args(int ac, char **av);
 char	**ft_split(char const *s, char c);
-int	test_several_args(int ac, char **av);
 long	ft_atol(const char *nptr);
 //chain_list_utils
-void	put_on_top_of(char stack, t_list **list, int value);
+void	put_on_top_of(char s, t_list **list, int value);
 void	print_lists(t_list *a, t_list *b);
 void	sort_three_args_in_a(t_list **a);
 //
@@ -49,6 +49,8 @@ size_t	size_of(t_list *head);
 //
 t_list	*fill_stack(size_t ac, char **av);
 //
+int		find_cible_in(t_list *dest, int	value);
+int		find_max_in_chunk(t_list *list, int chunk);
 int		find_cible(t_list *list, int	value);
 int		find_min_value_in(t_list *list);
 int		find_max_value_in(t_list *list);
