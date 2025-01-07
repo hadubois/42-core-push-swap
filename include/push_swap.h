@@ -6,7 +6,7 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 15:30:02 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/07 15:32:27 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/07 20:14:03 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,10 @@ typedef struct t_list
 	struct t_list	*prev;
 }	t_list;
 
-int		test_args(char **av);
+int		test_single_arg(char **av);
+void	free_split(char **str);
+void	free_node(t_list *head);
+int		test_args(char **av, int state);
 //algorithm
 void	push_swap(t_list **a, t_list **b);
 //moves
@@ -59,7 +62,7 @@ size_t	find_index_of(int value, t_list *list);
 size_t	size_of(t_list *head);
 size_t	middle(t_list *list);
 //
-t_list	*fill_stack(char **av);
+t_list	*fill_stack(size_t ac, char **av);
 t_list	*ft_add_at_end(t_list *head, int value);
 t_list	*ft_create_node(int value, t_list *next, t_list *prev);
 #endif

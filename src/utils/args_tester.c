@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:01:42 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/07 14:39:42 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/07 20:08:58 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,11 +61,13 @@ static int	ft_locate_str(char **big, size_t pos_little)
 	return (0);
 }
 
-int	ft_test_unique_arg(char **av)
+int	test_args(char **av, int state)
 {
 	size_t	i;
 
 	i = 0;
+	if (state > 2)
+		++i;
 	while (av[i])
 	{
 		if (!ft_isint(av[i]) || ft_locate_str(av, i))
@@ -75,15 +77,46 @@ int	ft_test_unique_arg(char **av)
 	return (1);
 }
 
-int	test_args(char **av)
+size_t	ft_strlen(char *str)
 {
 	size_t	i;
 
 	i = 0;
-	while (av[++i])
+	while (str[i])
+		++i;
+	return (i);
+}
+
+char	**init_argv(char **argv, int len)
+{
+	char	**res;
+	int		i;
+
+	res = malloc(sizeof(char *) * (len + 1));
+	if (!res)
+		return (NULL);
+	res[len] = NULL;
+	i = 0;
+	while (argv[i])
 	{
-		if (!ft_isint(av[i]) || ft_locate_str(av, i))
-			return (0);
+		res[i] = strdup(argv[i + 1]);
+		++i;
 	}
-	return (1);
+	return (res);
+}
+
+t_list	*fill_stack(size_t ac, char **av)
+{
+	size_t	i;
+	t_list	*head;
+
+	i = 0;
+	if (ac == 2)
+		i = -1;
+	head = ft_create_node(atoi(av[++i]), NULL, NULL);
+	if (!head)
+		return (NULL);
+	while (av[++i])
+		ft_add_at_end(head, atoi(av[i]));
+	return (head);
 }
