@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 09:11:45 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/06 12:02:40 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/07 10:52:53 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,33 +51,40 @@ void	put_on_top_of(char s, t_list **list, int value)
 {
 	size_t	v_index;
 
-	if (s == 'a')
-		v_index = find_index_of(value, *list);
+	v_index = find_index_of(value, *list);
 
 	while (v_index != 0)
 	{
-		printf("trying to move [%ld] to top because [%ld]\n", v_index, middle(*list));
 		if (v_index > middle(*list))
-			reverse_rotate('a', list);
+		{
+			if (s == 'a')
+				reverse_rotate('a', list);
+			if (s == 'b')
+				reverse_rotate('b', list);
+		}
 		else
-			rotate('a', list);
+		{
+			if (s == 'a')
+				rotate('a', list);
+			if (s == 'b')
+				rotate('b', list);
+		}
 		v_index = find_index_of(value, *list);
 	}
 }
-/*
+
 int	find_max_in_chunk(t_list *list, int chunk)
 {
 	int	min;
 	int	count;
 
-	count = 1;
+	count = 0;
 	min = find_min_value_in(list);
 	while (count < chunk)
 	{
-		min = find_cible_of(min, list);
+		min = find_cible_in(list, min);
 		++count;
 	}
+	printf("median is[%d]\n", min);
 	return (min);
 }
-*/
-

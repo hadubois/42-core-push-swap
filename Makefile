@@ -6,7 +6,7 @@
 #    By: hadubois <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/16 15:31:36 by hadubois          #+#    #+#              #
-#    Updated: 2025/01/06 11:52:06 by hadubois         ###   ########.fr        #
+#    Updated: 2025/01/07 09:58:37 by hadubois         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,7 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 VALGRIND = valgrind --leak-check=full
-ARGS = "3 5 4 2 1 10"
+ARGS = "8 5 6 3 7 4 10"
 
 INCLUDE = ./include/
 SRC_DIR = ./src/
@@ -23,7 +23,7 @@ OBJ_DIR = ./obj/
 
 SRC_FILES = main.c  algorithm.c\
 			utils/ft_split.c utils/ft_atol.c utils/args_tester.c \
-			list_utils/sort_three_last_args.c \
+			list_utils/sort_three_last_args.c list_utils/which_move.c\
 			list_utils/fill_stack.c list_utils/print_lists.c \
 			list_utils/chain_list_utils1.c list_utils/chain_list_utils2.c \
 			list_utils/put_in_right_place_in_b.c\

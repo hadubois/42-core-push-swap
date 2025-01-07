@@ -6,7 +6,7 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 15:30:02 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/06 10:59:17 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/07 10:47:43 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,13 @@ typedef struct t_list
 	struct t_list	*next;
 	struct t_list	*prev;
 }	t_list;
+
+//TESTS
+size_t	middle(t_list *list);
+int		find_cost(int value, int cible, t_list *dest, t_list *src);
+int		lowest_cost(t_list *dest, t_list *src);
+void	do_best_move(int value, t_list **dest, t_list **src);
+int		find_max_in_chunk(t_list *list, int chunk);
 
 //algorithm
 void	push_swap(t_list **a, t_list **b);

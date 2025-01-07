@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 11:19:09 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/06 12:03:10 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/07 10:55:19 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,24 @@
 
 void	push_swap(t_list **a, t_list **b)
 {
-	size_t	size_a;
+	int	next_move;
+	int	median;
 
-	size_a = size_of(*a);
-	print_lists(*a, *b);
-	while (size_a > 3)
+	median = find_max_in_chunk(*a, size_of(*a)/2);
+
+	while (size_of(*a) > 3)
 	{
 		push_in('b', b, a);
-		size_a--;
+		if ((*b)->value < median)
+			rotate('b', b);
 	}
 
-	print_lists(*a, *b);
-	put_on_top_of('a', a, find_min_value_in(*a));
+	sort_three_args_in_a(a);
 
-	print_lists(*a, *b);
+	while (*b)
+	{
+	next_move = lowest_cost(*a, *b);
+	do_best_move(next_move, a, b);
+	}
+	put_on_top_of('a', a, find_min_value_in(*a));
 }
