@@ -6,11 +6,12 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 14:15:16 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 11:58:06 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/07 11:42:13 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
+#include "../../include/ft_printf.h"
 
 void	swap(char stack, t_list **list)
 {
@@ -22,14 +23,14 @@ void	swap(char stack, t_list **list)
 	(*list)->value = (*list)->next->value;
 	(*list)->next->value = temp;
 	if (stack == 'a')
-		printf("sa\n");
+		ft_printf("sa\n");
 	if (stack == 'b')
-		printf("sb");
+		ft_printf("sb");
 }
 
 void	ss(t_list **a, t_list **b)
 {
 	swap('\0', a);
 	swap('\0', b);
-	printf("ss\n");
+	ft_printf("ss\n");
 }

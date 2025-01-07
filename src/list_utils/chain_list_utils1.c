@@ -6,11 +6,12 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:21:36 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/06 10:17:40 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/07 13:10:05 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
+#include "../../include/ft_printf.h"
 
 size_t	find_index_of(int value, t_list *list)
 {
@@ -26,9 +27,9 @@ size_t	find_index_of(int value, t_list *list)
 		++index_value;
 		list = list->next;
 		if (list == first)
-			break;
+			break ;
 	}
-	exit(fprintf(stderr, "(index not found)\n"));
+	exit(ft_printf("Error\n"));
 }
 
 size_t	size_of(t_list *head)
@@ -50,7 +51,7 @@ size_t	size_of(t_list *head)
 
 int	find_max_value_in(t_list *list)
 {
-	int	max_value;
+	int		max_value;
 	t_list	*first;
 
 	if (!list)
@@ -70,7 +71,7 @@ int	find_max_value_in(t_list *list)
 
 int	find_cible_of(int value, t_list *list)
 {
-	int	cible;
+	int		cible;
 	t_list	*first;
 
 	first = list;
@@ -81,14 +82,14 @@ int	find_cible_of(int value, t_list *list)
 			cible = list->value;
 		list = list->next;
 		if (list == first)
-			break;
+			break ;
 	}
 	return (cible);
 }
 
 int	find_min_value_in(t_list *list)
 {
-	int	min_value;
+	int		min_value;
 	t_list	*first;
 
 	if (!list)

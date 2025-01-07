@@ -6,13 +6,13 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:44:06 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 11:56:14 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/07 15:24:23 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-static t_list	*ft_create_node(int value, t_list *next, t_list *prev)
+t_list	*ft_create_node(int value, t_list *next, t_list *prev)
 {
 	t_list	*new_node;
 
@@ -25,7 +25,7 @@ static t_list	*ft_create_node(int value, t_list *next, t_list *prev)
 	return (new_node);
 }
 
-static t_list	*ft_add_at_end(t_list *head, int value)
+t_list	*ft_add_at_end(t_list *head, int value)
 {
 	t_list	*new_node;
 	t_list	*current;
@@ -51,21 +51,5 @@ static t_list	*ft_add_at_end(t_list *head, int value)
 	new_node->prev = current;
 	head->prev = new_node;
 	new_node->next = head;
-	return (head);
-}
-
-t_list	*fill_stack(size_t ac, char **av)
-{
-	size_t	i;
-	t_list	*head;
-
-	i = 0;
-	if (ac == 2)
-		i = -1;
-	head = ft_create_node(atoi(av[++i]), NULL, NULL);
-	if (!head)
-		return (NULL);
-	while (av[++i])
-		ft_add_at_end(head, atoi(av[i]));
 	return (head);
 }

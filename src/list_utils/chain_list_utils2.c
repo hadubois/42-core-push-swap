@@ -6,19 +6,20 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 09:11:45 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/07 10:52:53 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/07 13:11:48 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
+#include "../../include/ft_printf.h"
 
-int	find_cible_in(t_list *dest, int	value)
+int	find_cible_in(t_list *dest, int value)
 {
-	int	cible;
+	int		cible;
 	t_list	*first;
-	
+
 	if (!dest)
-		exit(fprintf(stderr, "trying to find cible in empty stack\n"));
+		exit(ft_printf("Error\n"));
 	first = dest;
 	cible = find_max_value_in(dest);
 	if (value < find_min_value_in(dest) || value > find_max_value_in(dest))
@@ -31,7 +32,7 @@ int	find_cible_in(t_list *dest, int	value)
 				cible = dest->value;
 			dest = dest->next;
 			if (dest == first)
-				break;
+				break ;
 		}
 	}
 	return (cible);
@@ -52,7 +53,6 @@ void	put_on_top_of(char s, t_list **list, int value)
 	size_t	v_index;
 
 	v_index = find_index_of(value, *list);
-
 	while (v_index != 0)
 	{
 		if (v_index > middle(*list))
@@ -85,6 +85,5 @@ int	find_max_in_chunk(t_list *list, int chunk)
 		min = find_cible_in(list, min);
 		++count;
 	}
-	printf("median is[%d]\n", min);
 	return (min);
 }

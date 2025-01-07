@@ -6,10 +6,11 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 14:37:31 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 15:09:10 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/07 11:41:30 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../include/push_swap.h"
+#include "../../include/ft_printf.h"
 
 static void	push(t_list **dest, t_list **src)
 {
@@ -41,7 +42,7 @@ void	push_in(char stack, t_list **dest, t_list **src)
 {
 	push(dest, src);
 	if (stack == 'a')
-		printf("pa\n");
+		ft_printf("pa\n");
 	if (stack == 'b')
-		printf("pb\n");
+		ft_printf("pb\n");
 }

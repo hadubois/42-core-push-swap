@@ -6,11 +6,12 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 14:28:27 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 10:11:02 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/07 11:41:55 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
+#include "../../include/ft_printf.h"
 
 void	rotate(char stack, t_list **list)
 {
@@ -18,14 +19,14 @@ void	rotate(char stack, t_list **list)
 		return ;
 	(*list) = (*list)->next;
 	if (stack == 'a')
-		printf("ra\n");
+		ft_printf("ra\n");
 	if (stack == 'b')
-		printf("rb\n");
+		ft_printf("rb\n");
 }
 
 void	rr(t_list **a, t_list **b)
 {
 	rotate('\0', a);
 	rotate('\0', b);
-	printf("rr\n");
+	ft_printf("rr\n");
 }
