@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 09:11:45 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/07 13:11:48 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/08 08:35:25 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,4 +86,20 @@ int	find_max_in_chunk(t_list *list, int chunk)
 		++count;
 	}
 	return (min);
+}
+
+int	is_sort(t_list *list)
+{
+	t_list	*first;
+
+	first = list;
+	if (list == list->next)
+		return (1);
+	while (list->next != first)
+	{
+		if (list->value > list->next->value)
+			return (0);
+		list = list->next;
+	}
+	return (1);
 }

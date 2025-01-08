@@ -6,7 +6,7 @@
 /*   By: hadubois <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 15:30:02 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/07 20:14:03 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/08 15:46:51 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,8 @@ int		test_single_arg(char **av);
 void	free_split(char **str);
 void	free_node(t_list *head);
 int		test_args(char **av, int state);
+int		is_sort(t_list *list);
+void	free_all(int ac, char **av, t_list *stack_a);
 //algorithm
 void	push_swap(t_list **a, t_list **b);
 //moves
@@ -41,9 +43,12 @@ void	rrr(t_list **a, t_list **b);
 void	rr(t_list **a, t_list **b);
 void	ss(t_list **a, t_list **b);
 //utils
-int		test_several_args(int ac, char **av);
+char	*ft_strjoin(char const *s1, char const *s2);
+char	*ft_strtrim(char *s1, char const *set);
 char	**ft_split(char const *s, char c);
+int		test_several_args(int ac, char **av);
 long	ft_atol(const char *nptr);
+size_t	ft_strlen(const char *str);
 //chain_list_utils
 int		find_cost(int value, int cible, t_list *dest, t_list *src);
 int		find_max_in_chunk(t_list *list, int chunk);
@@ -64,5 +69,5 @@ size_t	middle(t_list *list);
 //
 t_list	*fill_stack(size_t ac, char **av);
 t_list	*ft_add_at_end(t_list *head, int value);
-t_list	*ft_create_node(int value, t_list *next, t_list *prev);
+t_list	*ft_create_node(int value);
 #endif
