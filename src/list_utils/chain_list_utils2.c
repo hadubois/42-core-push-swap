@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 09:11:45 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/08 08:35:25 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/09 13:34:23 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	find_cible_in(t_list *dest, int value)
 	t_list	*first;
 
 	if (!dest)
-		exit(ft_printf("Error\n"));
+		exit(write(2, "Error\n", 6));
 	first = dest;
 	cible = find_max_value_in(dest);
 	if (value < find_min_value_in(dest) || value > find_max_value_in(dest))

@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   which_move.c                                       :+:      :+:    :+:   */
+/*   do_best_move.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 13:03:53 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/07 13:08:32 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/09 13:21:14 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-int	find_cost(int value, int cible, t_list *dest, t_list *src)
+static int	find_cost(int value, int cible, t_list *dest, t_list *src)
 {
 	int		cost;
 	size_t	value_i;

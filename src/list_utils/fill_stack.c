@@ -6,13 +6,13 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 10:44:06 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/08 08:51:52 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/09 13:10:30 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-t_list	*ft_create_node(int value)
+static t_list	*ft_create_node(int value)
 {
 	t_list	*new_node;
 
@@ -25,7 +25,7 @@ t_list	*ft_create_node(int value)
 	return (new_node);
 }
 
-t_list	*ft_add_at_end(t_list *head, int value)
+static t_list	*ft_add_at_end(t_list *head, int value)
 {
 	t_list	*new_node;
 	t_list	*current;

@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 13:57:22 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/04 14:59:38 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/09 13:35:16 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	print_single_list(t_list *head, char side)
 	t_list	*first;
 
 	if (!head)
-		exit(fprintf(stderr, "(trying to print empty list)\n"));
+		exit(write(2, "Error\n", 6));
 	first = head;
 	while (head)
 	{
@@ -25,6 +25,8 @@ void	print_single_list(t_list *head, char side)
 			printf("%3d |\n", head->value);
 		else if (side == 'b')
 			printf("    | %d\n", head->value);
+		else
+			printf("%3d\n", head->value);
 		head = head->next;
 		if (head == first)
 			break ;

@@ -6,7 +6,7 @@
 #    By: hadubois <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/16 15:31:36 by hadubois          #+#    #+#              #
-#    Updated: 2025/01/08 15:53:18 by hadubois         ###   ########.fr        #
+#    Updated: 2025/01/09 13:40:26 by hadubois         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,17 +19,19 @@ VALGRIND = valgrind --leak-check=full --show-leak-kinds=all
 INCLUDE = ./include/
 SRC_DIR = ./src/
 OBJ_DIR = ./obj/
-ARGS = 
+ARGS =
 
-SRC_FILES = main.c  algorithm.c\
+SRC_FILES = algorithm.c\
+			\
 			utils/ft_split.c utils/ft_atol.c utils/args_tester.c \
-			utils/free_all.c utils/ft_strtrim.c utils/ft_strjoin.c \
-			list_utils/sort_three_last_args.c list_utils/which_move.c\
-			list_utils/fill_stack.c list_utils/print_lists.c \
-			list_utils/chain_list_utils1.c list_utils/chain_list_utils2.c \
+			utils/free_all.c utils/ft_strtrim.c \
+			printf/ft_utils.c printf/ft_printf.c \
+			\
 			moves/push.c moves/swap.c moves/reverse_rotate.c moves/rotate.c \
-			printf/ft_utils.c printf/ft_printf.c
-
+			\
+			list_utils/sort_three_last_args.c list_utils/do_best_move.c\
+			list_utils/fill_stack.c list_utils/print_lists.c \
+			list_utils/chain_list_utils1.c list_utils/chain_list_utils2.c
 OBJ_FILES = $(addprefix $(OBJ_DIR), $(SRC_FILES:.c=.o))
 
 # Définition des couleurs ANSI
@@ -67,4 +69,4 @@ fclean : clean
 
 re : fclean all
 
-.PHONY : all clean fclean re
+.PHONY : all clean fclean re v

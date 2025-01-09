@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:21:36 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/07 13:10:05 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/09 13:37:07 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ size_t	find_index_of(int value, t_list *list)
 		if (list == first)
 			break ;
 	}
-	exit(ft_printf("Error\n"));
+	exit(write(2, "Error\n", 6));
 }
 
 size_t	size_of(t_list *head)
@@ -55,7 +55,7 @@ int	find_max_value_in(t_list *list)
 	t_list	*first;
 
 	if (!list)
-		exit(-1);
+		exit(write(2, "Error\n", 6));
 	first = list;
 	max_value = list->value;
 	while (list)
@@ -93,7 +93,7 @@ int	find_min_value_in(t_list *list)
 	t_list	*first;
 
 	if (!list)
-		exit(-1);
+		exit(write(2, "Error\n", 6));
 	first = list;
 	min_value = list->value;
 	while (list)
